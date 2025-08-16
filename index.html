@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bonjour et Bienvenu</title>
+  <style>
+    /* Reset simple */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 20%, #f1f5f9 0%, #e2e8f0 35%, #cbd5e1 100%);
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.15);
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      width: min(680px, 92vw);
+      text-align: center;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .hello {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 .5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      margin: 0 0 1rem 0;
+      opacity: .85;
+    }
+
+    .accent {
+      display: inline-block;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60a5fa, #34d399, #f472b6);
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: .8rem;
+      letter-spacing: .08em;
+    }
+
+    footer {
+      margin-top: 1.25rem;
+      font-size: .9rem;
+      opacity: .7;
+    }
+
+    /* petite animation douce */
+    @keyframes floatIn {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .card { animation: floatIn .8s ease-out both; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Message de bienvenue">
+    <div class="accent" aria-hidden="true">Bonjour</div>
+    <h1 class="hello">Bonjour et Bienvenu</h1>
+    <p class="welcome">Nous sommes ravis de vous accueillir. Passez une excellente visite !</p>
+    <footer>© <span id="year"></span> Votre organisation</footer>
+  </main>
+
+  <script>
+    // Met automatiquement l'année courante
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
